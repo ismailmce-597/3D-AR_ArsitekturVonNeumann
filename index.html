@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Arsitektur Von Neumann</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1329;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(20, 184, 166, 0.15) 0, transparent 50%);
+        }
+        /* Custom Scrollbar for inner content scroll */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(20, 184, 166, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(20, 184, 166, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex items-center justify-center p-2 sm:p-4 overflow-x-hidden">
+
+    <!-- Container Utama dengan Aspek Rasio Ideal 16:9 (Skalabel) -->
+    <div class="w-full max-w-7xl mx-auto bg-slate-900/80 backdrop-blur-md rounded-2xl border border-teal-500/30 shadow-2xl shadow-teal-950/40 flex flex-col overflow-hidden">
+        
+        <!-- HEADER UTAMA MEDIA PEMBELAJARAN -->
+        <header class="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 px-6 py-4 border-b border-teal-500/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div>
+                <span class="bg-teal-500/15 text-teal-400 text-xs font-bold px-3 py-1 rounded-full border border-teal-500/30 tracking-wider uppercase">Informatika Kelas X • Fase E</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white mt-1 tracking-tight">
+                    Arsitektur <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Von Neumann</span>
+                </h1>
+            </div>
+            <div class="text-right md:text-right bg-slate-950/60 p-2 px-4 rounded-lg border border-slate-800/80 self-stretch md:self-auto">
+                <p class="text-xs text-slate-400">Penyusun:</p>
+                <p class="text-sm font-semibold text-emerald-400">Muhammad Royan Adi Ismail</p>
+                <p class="text-xs text-teal-300">SMA Negeri 4 Berau</p>
+            </div>
+        </header>
+
+        <!-- LAYOUT UTAMA: Separuh Kiri (Materi/Kuis) & Separuh Kanan (Simulasi 3D/AR) -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 flex-grow h-auto lg:h-[680px]">
+            
+            <!-- SEBELAH KIRI: PANEL INTERAKTIF (Tujuan, Materi, Evaluasi) -->
+            <section class="flex flex-col border-r border-slate-800/80 h-[550px] lg:h-full bg-slate-900/40">
+                <!-- Tab Menu Navigasi -->
+                <div class="flex border-b border-slate-800 bg-slate-950/50 p-2 gap-2">
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 border border-teal-500/40 text-teal-300 shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        Evaluasi
+                    </button>
+                </div>
+
+                <!-- Konten Panel (Scrollable) -->
+                <div class="flex-grow p-5 overflow-y-auto custom-scrollbar">
+                    
+                    <!-- KONTEN: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-4">
+                        <div class="bg-gradient-to-br from-teal-950/40 to-slate-900 border border-teal-500/20 rounded-xl p-5">
+                            <h3 class="text-lg font-bold text-teal-300 mb-3 flex items-center gap-2">
+                                <span class="p-1 rounded bg-teal-500/20 text-teal-400">🎯</span>
+                                Tujuan Pembelajaran (Fase E)
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Setelah mempelajari modul interaktif dan mengamati model visualisasi 3D/AR Arsitektur Von Neumann, siswa kelas X SMAN 4 Berau diharapkan mampu:
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-400">1</span>
+                                    <p class="text-sm text-slate-300"><strong class="text-white">Mengidentifikasi</strong> 4 komponen utama dalam Arsitektur Von Neumann (CPU, Memori, Input/Output, dan Sistem Bus) dengan tepat.</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-400">2</span>
+                                    <p class="text-sm text-slate-300"><strong class="text-white">Menjelaskan</strong> peran masing-masing unit pemrosesan (CU, ALU, dan Register) di dalam CPU secara komprehensif.</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-400">3</span>
+                                    <p class="text-sm text-slate-300"><strong class="text-white">Menganalisis</strong> bagaimana aliran data bekerja melalui Sistem Bus (Bus Data, Bus Alamat, dan Bus Kontrol).</p>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-400">4</span>
+                                    <p class="text-sm text-slate-300"><strong class="text-white">Menghubungkan</strong> interaksi dinamis antara unit input, pemrosesan memori, dan unit output pada sistem nyata komputer.</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-950/50 rounded-xl p-4 border border-slate-800">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">💡 Petunjuk Pembelajaran</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Gunakan layar interaktif 3D di sebelah kanan untuk mengeksplorasi setiap sirkuit dan gerbang arsitektur komputer. Anda dapat memutar, memperbesar (*zoom*), atau menggeser model simulasi untuk memahami komponen yang sedang dipelajari di panel kiri.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- KONTEN: URAIAN MATERI -->
+                    <div id="content-materi" class="hidden space-y-5">
+                        <!-- Sub-tab untuk memudahkan navigasi materi -->
+                        <div class="grid grid-cols-4 gap-1 p-1 bg-slate-950/80 rounded-lg border border-slate-800">
+                            <button onclick="materiPage(1)" id="mbtn-1" class="py-1 text-xs font-bold rounded bg-teal-500/20 text-teal-300">Konsep</button>
+                            <button onclick="materiPage(2)" id="mbtn-2" class="py-1 text-xs font-bold rounded text-slate-400 hover:text-slate-200">CPU</button>
+                            <button onclick="materiPage(3)" id="mbtn-3" class="py-1 text-xs font-bold rounded text-slate-400 hover:text-slate-200">Memori</button>
+                            <button onclick="materiPage(4)" id="mbtn-4" class="py-1 text-xs font-bold rounded text-slate-400 hover:text-slate-200">Bus & I/O</button>
+                        </div>
+
+                        <!-- Halaman Materi 1 -->
+                        <div id="mpage-1" class="space-y-3">
+                            <h3 class="text-md font-bold text-teal-400">1. Konsep Fundamental Arsitektur Von Neumann</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Dirumuskan oleh matematikawan dan fisikawan terkemuka <span class="text-white font-medium">John von Neumann</span> pada tahun 1945. Arsitektur ini menetapkan dasar bagaimana komputer modern bekerja dengan menyatukan unit kontrol, unit memori, unit input/output, dan sistem pemrosesan aritmatika secara harmonis.
+                            </p>
+                            <div class="p-3 bg-emerald-950/30 border-l-4 border-emerald-500 rounded-r-lg">
+                                <h4 class="text-xs font-bold text-emerald-400 uppercase">Ciri Khas Utama</h4>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    <strong class="text-white">Shared Memory:</strong> Instruksi program dan data disimpan bersama di dalam satu media penyimpanan terpadu tunggal (RAM) dengan jalur bus tunggal yang sama.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Materi 2 -->
+                        <div id="mpage-2" class="hidden space-y-3">
+                            <h3 class="text-md font-bold text-teal-400">2. CPU (Central Processing Unit)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                CPU bertindak sebagai otak utama dari sistem komputer. Di dalam Arsitektur Von Neumann, CPU terdiri dari tiga bagian penting:
+                            </p>
+                            <div class="space-y-2">
+                                <div class="bg-slate-950/50 p-2 rounded border border-slate-800">
+                                    <p class="text-xs font-semibold text-white">a. Control Unit (CU)</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Mengatur jalannya data, mengambil instruksi dari memori (fetch), dan menerjemahkannya (decode) untuk dijalankan.</p>
+                                </div>
+                                <div class="bg-slate-950/50 p-2 rounded border border-slate-800">
+                                    <p class="text-xs font-semibold text-white">b. Arithmetic Logic Unit (ALU)</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Melakukan segala kalkulasi aritmatika dasar (penjumlahan, pengurangan) dan logika komputer murni (AND, OR, NOT).</p>
+                                </div>
+                                <div class="bg-slate-950/50 p-2 rounded border border-slate-800">
+                                    <p class="text-xs font-semibold text-white">c. Registers</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">Memori kecil berkecepatan super tinggi yang berada di dalam CPU untuk menyimpan data dan instruksi sementara (seperti Accumulator dan Program Counter).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Materi 3 -->
+                        <div id="mpage-3" class="hidden space-y-3">
+                            <h3 class="text-md font-bold text-teal-400">3. Unit Memori Utama (RAM)</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Unit Memori Utama (sering direpresentasikan sebagai <strong class="text-white">Random Access Memory atau RAM</strong>) bertindak sebagai tempat penampungan terintegrasi untuk menyimpan data yang sedang diproses maupun baris instruksi program yang akan dieksekusi.
+                            </p>
+                            <div class="p-3 bg-teal-950/40 border border-teal-500/20 rounded-lg text-xs space-y-1">
+                                <p class="text-teal-300 font-semibold">🔄 Proses Siklus Instruksi CPU:</p>
+                                <p class="text-slate-300"><span class="text-emerald-400">1. Fetch:</span> Mengambil instruksi dari alamat memori.</p>
+                                <p class="text-slate-300"><span class="text-emerald-400">2. Decode:</span> Menerjemahkan instruksi di dalam Control Unit.</p>
+                                <p class="text-slate-300"><span class="text-emerald-400">3. Execute:</span> Menjalankan instruksi melalui unit ALU/Register.</p>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Materi 4 -->
+                        <div id="mpage-4" class="hidden space-y-3">
+                            <h3 class="text-md font-bold text-teal-400">4. Sistem Bus dan Unit Input/Output</h3>
+                            <p class="text-xs text-slate-300">
+                                Seluruh komponen komputer berkomunikasi melalui <strong class="text-white">Sistem Bus</strong>, yang terbagi atas tiga jalur khusus:
+                            </p>
+                            <ul class="space-y-1.5 text-xs text-slate-400 pl-2 list-disc">
+                                <li><strong class="text-slate-200">Bus Data:</strong> Mengalirkan data aktual secara dua arah antara CPU, Memori, dan I/O.</li>
+                                <li><strong class="text-slate-200">Bus Alamat:</strong> Jalur satu arah dari CPU ke memori untuk menentukan target data.</li>
+                                <li><strong class="text-slate-200">Bus Kontrol:</strong> Mengirimkan sinyal kontrol/perintah operasi secara dua arah.</li>
+                            </ul>
+                            <div class="bg-slate-950/50 p-2.5 rounded border border-slate-800 text-xs">
+                                <p class="text-teal-300 font-bold">Input & Output Unit (I/O)</p>
+                                <p class="text-slate-400 mt-1">
+                                    <strong class="text-white">Input:</strong> Memasukkan data mentah dari luar (Contoh: Keyboard, Mouse, Mikrofon).<br>
+                                    <strong class="text-white">Output:</strong> Menampilkan hasil pemrosesan informasi (Contoh: Monitor, Printer, Speaker).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KONTEN: EVALUASI (10 SOAL) -->
+                    <div id="content-evaluasi" class="hidden">
+                        
+                        <!-- Quiz Start View -->
+                        <div id="quiz-start" class="text-center py-6 space-y-4">
+                            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 text-2xl mb-2">
+                                📝
+                            </div>
+                            <h3 class="text-lg font-bold text-white">Evaluasi Pembelajaran Mandiri</h3>
+                            <p class="text-sm text-slate-400 max-w-sm mx-auto leading-relaxed">
+                                Evaluasi ini terdiri dari 10 soal pilihan ganda (opsi A sampai E) untuk mengukur tingkat pemahaman Anda mengenai Arsitektur Von Neumann.
+                            </p>
+                            <button onclick="startQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold px-6 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-lg shadow-teal-500/20">
+                                Mulai Kuis Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Quiz active view -->
+                        <div id="quiz-active" class="hidden space-y-4">
+                            <!-- Progress Bar -->
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span>Pertanyaan <strong class="text-white" id="current-q-index">1</strong> dari 10</span>
+                                <span id="quiz-progress-text">10% Selesai</span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-800">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+
+                            <!-- Question Card -->
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+                                <h4 class="text-sm font-semibold text-white leading-relaxed" id="question-text">
+                                    Memuat pertanyaan...
+                                </h4>
+                            </div>
+
+                            <!-- Options Grid -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Generated Dynamically -->
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="flex justify-between items-center pt-2">
+                                <p class="text-xs text-slate-500">Pilih salah satu jawaban yang benar</p>
+                                <button id="next-question-btn" disabled onclick="nextQuestion()" class="bg-teal-600/30 text-teal-400 border border-teal-500/30 opacity-50 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1">
+                                    Pertanyaan Berikutnya
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result View -->
+                        <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/10 text-emerald-400 border-2 border-emerald-500/30 text-4xl" id="result-emoji">
+                                🎉
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Evaluasi Selesai!</h3>
+                                <p class="text-xs text-slate-400 mt-1" id="result-text">Kerja bagus, evaluasi telah berhasil direkapitulasi.</p>
+                            </div>
+
+                            <!-- Score Card -->
+                            <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl max-w-xs mx-auto">
+                                <span class="text-xs text-slate-400 block font-bold uppercase tracking-wider">Skor Anda</span>
+                                <span class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300" id="result-score">0 / 100</span>
+                                <p class="text-xs text-slate-500 mt-2" id="result-summary">Sempurna! Anda memahami materi dengan sangat baik.</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2 justify-center">
+                                <button onclick="resetQuiz()" class="bg-slate-950 border border-slate-800 hover:bg-slate-900 text-slate-300 px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-300">
+                                    Coba Lagi
+                                </button>
+                                <button onclick="switchTab('materi')" class="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300">
+                                    Ulas Materi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer Penyusun Mini -->
+                <div class="p-3 bg-slate-950/60 border-t border-slate-800/80 text-center text-[10px] text-slate-500 flex justify-between items-center px-5">
+                    <span>Informatika Fase E - Kurikulum Merdeka</span>
+                    <span>© SMAN 4 Berau</span>
+                </div>
+            </section>
+
+            <!-- SEBELAH KANAN: SIMULASI 3D / AR ARSITEKTUR VON NEUMANN -->
+            <section class="relative bg-slate-950 h-[400px] lg:h-full flex flex-col">
+                <!-- Header Simulasi -->
+                <div class="bg-slate-950/90 border-b border-slate-800 p-3 px-4 flex justify-between items-center shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-2.5 w-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+                        <h2 class="text-xs font-bold text-teal-300 uppercase tracking-widest">Simulasi Interaktif 3D / AR</h2>
+                    </div>
+                    <span class="text-[10px] bg-slate-800/80 text-slate-300 px-2.5 py-0.5 rounded border border-slate-700/60">Assemblr Edu Embed</span>
+                </div>
+
+                <!-- Box Frame Embedded Visual -->
+                <div class="flex-grow w-full h-full relative overflow-hidden bg-slate-950">
+                    <iframe 
+                        src="https://viewer.assemblrworld.com/Embed/-iasy7QVGYRf8rjLuRJo" 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowfullscreen
+                        class="absolute inset-0 w-full h-full border-0"
+                    ></iframe>
+                </div>
+
+                <!-- Bottom Helper Overlay -->
+                <div class="absolute bottom-3 left-3 right-3 bg-slate-900/95 backdrop-blur border border-teal-500/20 p-2.5 rounded-lg flex items-center justify-between text-[11px] text-slate-300 shadow-lg pointer-events-none">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base">🖱️</span>
+                        <span>Klik & seret untuk memutar sirkuit 3D, gulir untuk melakukan pembesaran.</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script Pemrosesan Logika Quiz, Tabing, dan Navigasi -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabName) {
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                const contentEl = document.getElementById(`content-${t}`);
+                if (t === tabName) {
+                    tabEl.className = "flex-1 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 border border-teal-500/40 text-teal-300 shadow-md";
+                    contentEl.classList.remove('hidden');
+                } else {
+                    tabEl.className = "flex-1 py-2 px-3 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-transparent text-slate-400 hover:text-slate-200";
+                    contentEl.classList.add('hidden');
+                }
+            });
+        }
+
+        // Sub-tabs logic for Materi
+        function materiPage(pageNo) {
+            const pages = [1, 2, 3, 4];
+            pages.forEach(p => {
+                const btn = document.getElementById(`mbtn-${p}`);
+                const page = document.getElementById(`mpage-${p}`);
+                if (p === pageNo) {
+                    btn.className = "py-1 text-xs font-bold rounded bg-teal-500/20 text-teal-300 border border-teal-500/30";
+                    page.classList.remove('hidden');
+                } else {
+                    btn.className = "py-1 text-xs font-bold rounded text-slate-400 hover:text-slate-200";
+                    page.classList.add('hidden');
+                }
+            });
+        }
+
+        // 10 Kumpulan Soal Evaluasi Pilgan (5 opsi)
+        const quizData = [
+            {
+                q: "Siapakah tokoh matematika dan fisikawan yang mencetuskan dasar konsep komputer dengan sistem memori terintegrasi data dan program?",
+                a: "John von Neumann",
+                o: ["Alan Turing", "John von Neumann", "Charles Babbage", "Ada Lovelace", "Dennis Ritchie"]
+            },
+            {
+                q: "Ciri khas paling mendasar dari komputer ber-Arsitektur Von Neumann dibandingkan jenis arsitektur lainnya adalah...",
+                a: "Data dan instruksi disimpan bersama di memori fisik yang sama (Shared Memory)",
+                o: [
+                    "Penggunaan CPU berkecepatan tinggi dengan sistem pendingin cair",
+                    "Pemisahan total memori untuk data dan memori instruksi program",
+                    "Data dan instruksi disimpan bersama di memori fisik yang sama (Shared Memory)",
+                    "Ketergantungan komputer hanya kepada unit input keyboard",
+                    "Wajib memiliki Graphic Processing Unit mandiri di luar motherboard"
+                ]
+            },
+            {
+                q: "Di dalam CPU, manakah komponen yang bertugas sebagai regulator lalu lintas data, melakukan fetch, dan menerjemahkan (decode) instruksi?",
+                a: "Control Unit (CU)",
+                o: ["Arithmetic Logic Unit (ALU)", "Program Counter", "Accumulator", "Control Unit (CU)", "Random Access Memory (RAM)"]
+            },
+            {
+                q: "Komponen manakah yang bertugas untuk mengeksekusi perhitungan matematika (penjumlahan, perkalian) dan pengujian logika (AND, OR, NOT)?",
+                a: "Arithmetic Logic Unit (ALU)",
+                o: ["Control Unit (CU)", "Arithmetic Logic Unit (ALU)", "Register", "Sistem Bus", "Random Access Memory"]
+            },
+            {
+                q: "Memori kecil berkecepatan sangat tinggi yang berlokasi secara internal di dalam CPU untuk memproses data sementara dinamakan...",
+                a: "Register",
+                o: ["RAM", "Register", "Harddisk", "ROM", "SSD"]
+            },
+            {
+                q: "Pada Sistem Bus, manakah jalur yang bertanggung jawab menentukan lokasi alamat memori yang dituju untuk proses pembacaan atau penulisan data?",
+                a: "Bus Alamat (Address Bus)",
+                o: ["Bus Data", "Bus Alamat (Address Bus)", "Bus Kontrol", "Bus Sistem Utama", "Bus Ekspansi"]
+            },
+            {
+                q: "Manakah jenis bus komunikasi yang memiliki karakteristik aliran sinyal data secara satu arah?",
+                a: "Bus Alamat",
+                o: ["Bus Data", "Bus Alamat", "Bus Kontrol", "Bus Data dan Kontrol", "Semua Bus mengalir satu arah"]
+            },
+            {
+                q: "Di bawah ini, manakah pasangan perangkat keras yang masuk ke dalam kategori Unit Masukan (Input Unit)?",
+                a: "Keyboard dan Mouse",
+                o: ["Keyboard dan Mouse", "Printer dan Monitor", "Speaker dan Proyektor", "RAM dan Processor", "Harddisk dan SSD"]
+            },
+            {
+                q: "Bagaimanakah urutan siklus instruksi dasar pemrosesan data oleh CPU secara kronologis?",
+                a: "Fetch -> Decode -> Execute",
+                o: [
+                    "Decode -> Fetch -> Execute",
+                    "Execute -> Decode -> Fetch",
+                    "Fetch -> Decode -> Execute",
+                    "Store -> Fetch -> Decode",
+                    "Decode -> Execute -> Store"
+                ]
+            },
+            {
+                q: "Keterbatasan performa berupa hambatan laju aliran data yang disebabkan oleh terbatasnya lebar bandwidth bus pemisah CPU dan Memori dinamakan...",
+                a: "Von Neumann Bottleneck",
+                o: ["Siklus Fetch Lambat", "Von Neumann Bottleneck", "Overheating Processor", "Error Register Overflow", "Bus Latency Jam"]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function startQuiz() {
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            currentQuestion = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            document.getElementById('next-question-btn').disabled = true;
+            document.getElementById('next-question-btn').classList.add('opacity-50');
+
+            const currentData = quizData[currentQuestion];
+            document.getElementById('current-q-index').innerText = currentQuestion + 1;
+            document.getElementById('question-text').innerText = currentData.q;
+            
+            const progressPct = ((currentQuestion + 1) / 10) * 100;
+            document.getElementById('quiz-progress-text').innerText = `${progressPct}% Selesai`;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentData.o.forEach((opt, idx) => {
+                const optLetter = String.fromCharCode(65 + idx); // A, B, C, D, E
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950/60 text-slate-300 hover:border-teal-500/30 hover:bg-slate-950 transition-all duration-200 flex items-start gap-3";
+                btn.innerHTML = `<span class="bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded text-[10px] shrink-0">${optLetter}</span> <span class="flex-grow">${opt}</span>`;
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(buttonEl, value) {
+            selectedOption = value;
+            const optionsContainer = document.getElementById('options-container');
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.classList.remove('border-teal-500', 'bg-teal-500/10', 'text-teal-300');
+                btn.classList.add('border-slate-800', 'bg-slate-950/60', 'text-slate-300');
+            });
+            buttonEl.classList.remove('border-slate-800', 'bg-slate-950/60', 'text-slate-300');
+            buttonEl.classList.add('border-teal-500', 'bg-teal-500/10', 'text-teal-300');
+
+            document.getElementById('next-question-btn').disabled = false;
+            document.getElementById('next-question-btn').classList.remove('opacity-50');
+        }
+
+        function nextQuestion() {
+            if (selectedOption === quizData[currentQuestion].a) {
+                score += 10;
+            }
+
+            currentQuestion++;
+            if (currentQuestion < 10) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            document.getElementById('result-score').innerText = `${score} / 100`;
+
+            const resultSummary = document.getElementById('result-summary');
+            const resultEmoji = document.getElementById('result-emoji');
+            
+            if (score >= 80) {
+                resultEmoji.innerText = "🏆";
+                resultSummary.innerText = "Sempurna! Anda memiliki pemahaman luar biasa dalam Arsitektur Komputer.";
+            } else if (score >= 60) {
+                resultEmoji.innerText = "👍";
+                resultSummary.innerText = "Kerja Bagus! Anda menguasai sebagian besar materi pokok dengan baik.";
+            } else {
+                resultEmoji.innerText = "📚";
+                resultSummary.innerText = "Tetap Semangat! Bacalah kembali ringkasan materi dan coba lagi kuis ini.";
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
